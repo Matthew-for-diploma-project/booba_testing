@@ -26,8 +26,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** ЛР 5. Выполнять на собственной учебной копии LiteCart 1.3.6. */
 class LitecartUsersTest {
-    private static final String ADMIN = System.getProperty("admin.username", "admin");
-    private static final String ADMIN_PASSWORD = System.getenv("LITECART_ADMIN_PASSWORD");
+    private static final String ADMIN = LitecartSupport.adminUsername();
+    private static final String ADMIN_PASSWORD = LitecartSupport.adminPassword();
     private static final String MAIN_USER = System.getProperty("test.user", "user");
     private static final URI BASE = LitecartSupport.adminBase();
     private static final By LOGIN_FORM = By.cssSelector("form[name='login_form']");
@@ -47,7 +47,7 @@ class LitecartUsersTest {
 
     @BeforeAll static void checkConfiguration() {
         assertNotNull(ADMIN_PASSWORD,
-            "Задайте переменную LITECART_ADMIN_PASSWORD перед запуском тестов.");
+            "Задайте LITECART_ADMIN_PASSWORD или admin.password в litecart.local.properties. Для локального admin по умолчанию используется учебный пароль.");
         assertFalse(ADMIN_PASSWORD.isBlank(), "Пароль администратора не задан.");
         assertNotEquals(ADMIN, MAIN_USER, "Тестовый пользователь не должен совпадать с admin.");
         assertTrue(MAIN_USER.matches("[A-Za-z0-9_]{1,32}"), "Недопустимый test.user.");
