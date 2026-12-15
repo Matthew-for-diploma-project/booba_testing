@@ -35,6 +35,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 /** ЛР 6. Поиск списков элементов в собственной учебной копии LiteCart 1.3.6. */
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class LitecartListsTest {
+    static final String NEAREST_ROW_XPATH = "ancestor::tr[1]";
     private static final By TABLE = By.cssSelector("#content table.dataTable");
     private static final By ROWS = By.cssSelector("#content table.dataTable tr.row");
     private static final By MASTER = By.cssSelector(".dataTable .checkbox-toggle, .dataTable tr.header input[type='checkbox']");
@@ -169,8 +170,8 @@ class LitecartListsTest {
         LitecartSupport.checkpoint(driver, "canada-before-save");
         saveAndWait(TABLE);
         WebElement canada = driver.findElement(By.cssSelector("#content tr.row a[href*='country_code=CA']"))
-            .findElement(By.xpath("ancestor::tr"));
-        assertEquals(13, Integer.parseInt(canada.findElements(By.tagName("td")).get(5).getText().trim()),
+            .findElement(By.xpath(NEAREST_ROW_XPATH));
+        assertEquals(13, Integer.parseInt(canada.findElements(By.xpath("./td")).get(5).getText().trim()),
             "В списке Countries неверное число областей Канады.");
         driver.get(url("countries", "edit_country", "&country_code=CA"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("table-zones")));
@@ -285,7 +286,7 @@ class LitecartListsTest {
     private Map<String, String> readZones() {
         Map<String, String> result = new LinkedHashMap<>();
         for (WebElement code : driver.findElements(ZONE_CODES)) {
-            String name = code.findElement(By.xpath("ancestor::tr"))
+            String name = code.findElement(By.xpath(NEAREST_ROW_XPATH))
                 .findElement(By.cssSelector("input[type='hidden'][name$='[name]']")).getDomProperty("value");
             assertNull(result.put(code.getDomProperty("value"), name), "В областях уже есть повторяющийся код.");
         }
