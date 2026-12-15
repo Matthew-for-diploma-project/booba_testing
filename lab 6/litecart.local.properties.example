@@ -1,0 +1,9 @@
+# Optional local settings. Copy to litecart.local.properties in this directory.
+# The real local file is excluded from Git.
+# No file is needed for the default localhost admin account used in this lab.
+siteUrl=http://localhost:8080/litecart/
+admin.username=admin
+# Uncomment to override the local educational password:
+# admin.password=YOUR_PASSWORD
+# Enable if Apache shows an additional HTTP Basic Auth prompt before the Login page:
+# basicAuth=true
